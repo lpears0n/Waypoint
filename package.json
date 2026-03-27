@@ -1,0 +1,19 @@
+{
+  "name": "waypoint",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace @waypoint/shared && concurrently \"npm run dev --workspace @waypoint/shared\" \"npm run dev --workspace @waypoint/api\" \"npm run dev --workspace @waypoint/web\"",
+    "build": "npm run build --workspace @waypoint/shared && npm run build --workspace @waypoint/api && npm run build --workspace @waypoint/web",
+    "lint": "npm run build --workspace @waypoint/shared && npm run lint --workspace @waypoint/api && npm run lint --workspace @waypoint/web && npm run lint --workspace @waypoint/shared",
+    "test": "npm run build --workspace @waypoint/shared && npm run test --workspace @waypoint/shared && npm run test --workspace @waypoint/api && npm run test --workspace @waypoint/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "typescript": "^5.6.3"
+  }
+}
